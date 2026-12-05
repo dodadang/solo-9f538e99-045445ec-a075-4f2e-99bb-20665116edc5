@@ -7,6 +7,8 @@ services:
     environment:
       DATA_FILE: /data/export.bin
       BLOCK_SIZE: "128"
+      # max seconds a read/write/commit touching a copy range waits, then 409
+      COPY_WAIT_SECONDS: "2.5"
     volumes:
       - nfsdata:/data
     restart: unless-stopped
